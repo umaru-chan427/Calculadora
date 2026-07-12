@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+            integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center">
+                        <h2>Calculadora Básica</h2>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="">Valor 1:</label>
+                            <input id="txtn1" type="number" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="">Valor 2:</label>
+                            <input id="txtn2" type="number" class="form-control">
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-success m-1" onclick="sumar()">SUMAR</button>
+                            <button class="btn btn-warning m-1" onclick="restar()">RESTAR</button>
+                            <button class="btn btn-info m-1" onclick="multiplicar()">MULTIPLICAR</button>
+                            <button class="btn btn-danger m-1" onclick="dividir()">DIVIDIR</button>
+                        </div>
+                        <hr>
+                        <div class="text-center">
+                            <h5 for="">Resultado</h5>
+                            <input id="txtresultado" type="text" disabled class="form-control">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    
+    <script> 
+        function sumar() {
+
+            let n1 = parseFloat(document.getElementById("txtn1").value);
+            let n2 = parseFloat(document.getElementById("txtn2").value);
+            let suma = n1 + n2;
+            document.getElementById("txtresultado").value = suma
+            console.log(n1);
+            console.log(n2);
+            console.log(suma);
+
+        }
+        function restar() {
+            let n1 = parseFloat(document.getElementById("txtn1").value);
+            let n2 = parseFloat(document.getElementById("txtn2").value);
+            let resta = n1 - n2;
+            document.getElementById("txtresultado").value = resta
+            console.log(n1);
+            console.log(n2);
+            console.log(resta);
+        }
+        function multiplicar() {
+            let n1 = parseFloat(document.getElementById("txtn1").value);
+            let n2 = parseFloat(document.getElementById("txtn2").value);
+            let multiplicacion = n1 * n2;
+            document.getElementById("txtresultado").value = multiplicacion
+            console.log(n1);
+            console.log(n2);
+            console.log(multiplicacion);
+        }
+        function dividir() {
+            let n1 = parseFloat(document.getElementById("txtn1").value);
+            let n2 = parseFloat(document.getElementById("txtn2").value);
+            if (n2 == 0) {
+                document.getElementById("txtresultado").value = "No se puede divir entre cero"
+            } else {
+                let division = n1 / n2;
+                document.getElementById("txtresultado").value = division
+                console.log(n1);
+                console.log(n2);
+                console.log(division);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
